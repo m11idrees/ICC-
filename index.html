@@ -4,56 +4,72 @@
 <meta charset="utf-8">
 <title>ICC Football 2026 – Live Scores</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6f1;--card:#fff;--ink:#14231a;--mut:#5d6f63;--line:#dbe4dc;--acc:#0d6b3a;--accT:#fff;--hi:#e4f3e9;--warn:#b3261e}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1712;--card:#16231b;--ink:#e8f1ea;--mut:#92a59a;--line:#25382c;--acc:#3ecb7a;--accT:#06180d;--hi:#1b3325;--warn:#ff8a80}}
+:root{--navy:#0a1f52;--blue:#1749b3;--mid:#3b7fe0;--sky:#8dc1f5;--ice:#eef4fc;--line:#d3e1f4;--ink:#0c1c3d;--mut:#5a6f95;--warn:#c0392b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Trebuchet MS","Segoe UI",Roboto,sans-serif;max-width:640px;margin-inline:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
-h1{font:800 22px/1.15 "Arial Black","Trebuchet MS",sans-serif;margin:8px 0 2px;letter-spacing:-.3px}
-.sub{color:var(--mut);font-size:13px;margin-bottom:6px}
-.live{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);margin-bottom:6px}
-.live.off{color:var(--warn)}
-.tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
-.tabs button{flex:1;padding:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:700 15px inherit;font-family:inherit}
-.tabs button.on{background:var(--acc);color:var(--accT);border-color:var(--acc)}
-.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
-.m.done{border-left:5px solid var(--acc)}
-.mh{display:flex;justify-content:space-between;color:var(--mut);font-size:12.5px;margin-bottom:8px}
-.row{display:flex;align-items:center;gap:8px;margin:5px 0}
-.row .n{flex:1;font-weight:700;min-width:0;overflow-wrap:anywhere}
-.row .n.w{color:var(--acc)}
-.row .sc{font:800 22px inherit;font-family:inherit;min-width:32px;text-align:right}
-input[type=number],input[type=email],input[type=password]{height:44px;font:16px inherit;font-family:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;width:100%;margin:5px 0}
-input[type=number]{width:62px;text-align:center;font-weight:800;font-size:20px;margin:0}
-.act{display:flex;gap:8px;margin-top:8px}
-.act button,.btn{flex:1;padding:10px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--accT);font:700 14px inherit;font-family:inherit}
-.act button.g,.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+body{margin:0;background:var(--ice);color:var(--ink);font:16px/1.4 Barlow,"Segoe UI",Roboto,sans-serif;max-width:640px;margin-inline:auto;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+header{background:var(--navy);color:#fff;padding:calc(20px + env(safe-area-inset-top,0px)) 18px 16px;border-bottom:4px solid var(--sky)}
+.tt{font:800 34px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.sb{color:#b8d2f3;font-size:14px;margin-top:5px}
+.live{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.14);padding:3px 11px;border-radius:99px}
+.live.off{background:#8a2c2c}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs button{flex:1;padding:13px 0 11px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:700 16px Barlow,sans-serif}
+.tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+main{padding:6px 12px 12px}
+.rd{font:700 21px "Barlow Condensed",sans-serif;color:var(--navy);margin:18px 2px 0}
+.m{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.mh{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px;margin-bottom:12px}
+.mh b{font-size:11.5px;padding:2px 9px;border-radius:99px}
+.ft{background:var(--blue);color:#fff}.up{border:1px solid var(--line);color:var(--mut);font-weight:600}
+.g3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+.tm{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-weight:700;font-size:14px;line-height:1.15;min-width:0;overflow-wrap:anywhere}
+.tm.w{color:var(--blue)}
+.bd{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 16px "Barlow Condensed",sans-serif;font-style:normal;flex:none}
+.tm.w .bd{box-shadow:0 0 0 3px var(--sky)}
+.ctr{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:8px;padding:4px 14px;font:800 36px/1.1 "Barlow Condensed",sans-serif}
+.ctr i{color:var(--sky);font-style:normal;font-size:26px}
+.ctr input{width:54px;height:46px;text-align:center;font:800 28px "Barlow Condensed",sans-serif;border:2px solid var(--sky);border-radius:6px;background:#fff;color:var(--navy);margin:0;padding:0}
+.ctr.ad{padding:6px 8px;gap:6px}
+.act{display:flex;gap:8px;margin-top:12px}
+.act button,.btn{flex:1;padding:11px;border-radius:8px;border:0;background:var(--blue);color:#fff;font:700 15px Barlow,sans-serif}
+.act button.g,.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .act button.g{flex:.5}
-.pen{margin-top:8px;font-size:13px;color:var(--warn)}
-.pen button{margin:4px 6px 0 0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px inherit;font-family:inherit}
-.pen button.on{background:var(--acc);color:var(--accT);border-color:var(--acc)}
-.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--mut);font-weight:600;font-size:12.5px}
-td.t,th.t{text-align:left;padding-left:10px;white-space:normal;min-width:110px;font-weight:700}
-tr.q td{background:var(--hi)}
-td.pts{font-weight:800}
-.note{color:var(--mut);font-size:12.5px;margin:8px 2px}
-.champ{background:var(--acc);color:var(--accT);border-radius:12px;padding:14px;margin:10px 0;text-align:center;font:800 20px inherit;font-family:inherit}
-.brk{text-align:center;color:var(--mut);font-size:13px;padding:4px}
-.rs{margin:18px 0 8px;padding:10px;width:100%;border:1px solid var(--warn);background:transparent;color:var(--warn);border-radius:10px;font:700 14px inherit;font-family:inherit}
-.adm{display:block;margin:20px auto 0;background:none;border:0;color:var(--mut);font-size:12.5px;text-decoration:underline}
-.login{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.pen,.note{font-size:13px;color:var(--mut);margin-top:10px;text-align:center}
+.pen{color:var(--blue);font-weight:600}
+.pen button{margin:6px 4px 0;padding:8px 12px;border-radius:99px;border:1px solid var(--blue);background:#fff;color:var(--blue);font:600 13px Barlow,sans-serif}
+.pen button.on{background:var(--blue);color:#fff}
+.brk{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 0;border-top:1px dashed var(--sky);margin-top:14px}
+.champ{background:var(--navy);color:#fff;border-radius:10px;padding:18px;margin:12px 0 0;text-align:center;border-bottom:4px solid var(--sky)}
+.champ small{color:var(--sky);font-size:14px;font-weight:600}
+.champ b{display:block;font:800 36px/1.1 "Barlow Condensed",sans-serif}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+thead th{background:var(--navy);color:#cfe1f8;font-weight:600;font-size:12.5px;padding:10px 6px}
+th.t{text-align:left;padding-left:12px}
+td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.t{text-align:left;padding-left:10px;min-width:150px}
+.tc{display:flex;align-items:center;gap:8px;font-weight:700}
+.tc em{width:16px;font-style:normal;color:var(--mut);font-weight:600}
+.tc .bd{width:28px;height:28px;font-size:11px}
+tr.q td:first-child{box-shadow:inset 4px 0 var(--mid)}
+td.pts{font-weight:800;color:var(--blue);background:var(--ice)}
+.lg{font-size:13px;color:var(--mut);margin:10px 2px;display:flex;gap:8px;align-items:center}
+.lg i{width:4px;height:16px;background:var(--mid);display:inline-block}
+.rs{margin:20px 0 8px;padding:11px;width:100%;border:1px solid var(--warn);background:#fff;color:var(--warn);border-radius:8px;font:700 14px Barlow,sans-serif}
+.adm{display:block;margin:8px auto 24px;background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline}
+.login{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px}
+.login input{width:100%;height:44px;font:16px Barlow,sans-serif;border:1px solid var(--line);border-radius:8px;padding:0 10px;margin:5px 0;color:var(--ink)}
 .err{color:var(--warn);font-size:13px}
 </style>
 </head>
 <body>
-<h1>ICC Football Tournament 2026</h1>
-<div class="sub">13 Dec • Kemmanu High School Ground • Organised by SIO HOODE</div>
-<div class="live off" id="lv">Connecting…</div>
-<div class="tabs"><button id="tM" class="on">Matches</button><button id="tT">Table</button></div>
-<div id="v"></div>
+<header><div class="tt">ICC Football Cup 2026</div><div class="sb">13 December &bull; Kemmanu High School Ground</div><div class="live off" id="lv">Connecting…</div></header>
+<nav class="tabs"><button id="tM" class="on">Matches</button><button id="tT">Table</button></nav>
+<main id="v"></main>
 <div id="foot"></div>
 
 <script type="module">
@@ -97,15 +113,20 @@ function ko(){const st=table().map(x=>x.n),ok=M.every(m=>sc(m[0]));
  const w1=ok?win(11,a,b):null,w2=ok?win(12,c,d):null;
  return [[11,"11:00","Semi-Final 1",a,b],[12,"11:20","Semi-Final 2",c,d],[13,"11:40","Grand Final",w1,w2]]}
 
+const AV=["#0a1f52","#1749b3","#2f6fdb","#4a90e2","#143a8a","#2a5cc4","#3b7fe0","#0f3a8f","#5a9be8","#1f55b8"];
+const ini=n=>{const w=n.replace(/ FC$/,"").split(" ");return(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()};
+const bd=n=>`<i class="bd" style="background:${AV[TEAMS.indexOf(n)]}">${ini(n)}</i>`;
 function card(id,time,stage,a,b,isKO){
  const s=sc(id),w=isKO&&s?win(id,a,b):null;
- let h=`<div class="m${s?' done':''}"><div class="mh"><span>Match ${id<10?'0':''}${id} • ${stage}</span><span>${time}</span></div>`;
- if(!(a&&b))return h+`<div class="note">${id>10?'Teams are confirmed once the previous round ends.':''}</div></div>`;
- const side=(n,i,k)=>`<div class="row"><span class="n${w===n?' w':''}">${n}</span>`+(admin?`<input type="number" inputmode="numeric" min="0" id="${k}${id}" value="${s?s[i]:''}">`:`<span class="sc">${s?s[i]:'–'}</span>`)+`</div>`;
- h+=side(a,0,"a")+side(b,1,"b");
+ let h=`<div class="m"><div class="mh"><span>${id<=10?'Match '+id:stage} &bull; ${time} AM</span>${s?'<b class="ft">Full time</b>':'<b class="up">Upcoming</b>'}</div>`;
+ if(!(a&&b))return h+`<div class="note">Teams are confirmed once the previous round ends.</div></div>`;
+ const tm=n=>`<div class="tm${w===n?' w':''}">${bd(n)}<span>${n}</span></div>`;
+ const mid=admin?`<div class="ctr ad"><input type="number" inputmode="numeric" min="0" id="a${id}" value="${s?s[0]:''}"><i>:</i><input type="number" inputmode="numeric" min="0" id="b${id}" value="${s?s[1]:''}"></div>`
+  :`<div class="ctr"><span>${s?s[0]:'–'}</span><i>:</i><span>${s?s[1]:'–'}</span></div>`;
+ h+=`<div class="g3">${tm(a)}${mid}${tm(b)}</div>`;
  if(isKO&&s&&s[0]===s[1]){
   if(admin)h+=`<div class="pen">Level at full time. Who won on penalties?<br><button data-p="${id}|0" class="${pn(id)===0?'on':''}">${a}</button><button data-p="${id}|1" class="${pn(id)===1?'on':''}">${b}</button></div>`;
-  else h+=`<div class="note">${w?w+' won on penalties':'Penalties pending'}</div>`}
+  else h+=`<div class="pen">${w?w+' won on penalties':'Penalties pending'}</div>`}
  if(admin)h+=`<div class="act"><button data-s="${id}">${s?'Update score':'Save score'}</button>${s?`<button class="g" data-c="${id}">Clear</button>`:''}</div>`;
  return h+`</div>`}
 
@@ -113,15 +134,16 @@ function render(){
  $("tM").className=tab==="M"?"on":"";$("tT").className=tab==="T"?"on":"";
  let h="";
  if(tab==="M"){
-  M.forEach(m=>{if(m[0]===5)h+='<div class="brk">Break 8:30 – 9:00</div>';h+=card(m[0],m[1],"League",m[2],m[3],false)});
-  const k=ko();k.forEach(x=>h+=card(x[0],x[1],x[2],x[3],x[4],true));
+  h='<div class="rd">League stage</div>';
+  M.forEach(m=>{if(m[0]===5)h+='<div class="brk">Break &bull; 8:30 – 9:00 AM</div>';h+=card(m[0],m[1],"League",m[2],m[3],false)});
+  const k=ko();h+='<div class="rd">Knockouts</div>';k.forEach(x=>h+=card(x[0],x[1],x[2],x[3],x[4],true));
   const ch=k[2][3]&&k[2][4]?win(13,k[2][3],k[2][4]):null;
-  if(ch)h=`<div class="champ">Champions: ${ch}</div>`+h;
+  if(ch)h=`<div class="champ"><small>Tournament champions</small><b>${ch}</b></div>`+h;
   if(admin)h+=`<button class="rs" data-r="1">${resetArmed?'Tap again to erase every score':'Reset all scores'}</button>`;
  }else{
-  h='<div class="wrap"><table><tr><th class="t">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>';
-  table().forEach((x,i)=>h+=`<tr${i<4?' class="q"':''}><td class="t">${i+1}. ${x.n}</td><td>${x.P}</td><td>${x.W}</td><td>${x.D}</td><td>${x.L}</td><td>${x.GD>0?'+':''}${x.GD}</td><td class="pts">${x.Pts}</td></tr>`);
-  h+='</table></div><div class="note">Shaded top 4 go to the semi-finals. Ties are split by points, then goal difference, then goals scored.</div>';
+  h='<div class="tw"><table><thead><tr><th class="t">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>';
+  table().forEach((x,i)=>h+=`<tr${i<4?' class="q"':''}><td class="t"><div class="tc"><em>${i+1}</em>${bd(x.n)}<span>${x.n}</span></div></td><td>${x.P}</td><td>${x.W}</td><td>${x.D}</td><td>${x.L}</td><td>${x.GD>0?'+':''}${x.GD}</td><td class="pts">${x.Pts}</td></tr>`);
+  h+='</tbody></table></div><div class="lg"><i></i>Top 4 reach the semi-finals. Ties split by goal difference, then goals scored.</div>';
  }
  $("v").innerHTML=h;
  $("foot").innerHTML=admin?'<button class="adm" data-o="1">Sign out (admin mode on)</button>'
