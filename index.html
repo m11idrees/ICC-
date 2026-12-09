@@ -27,7 +27,7 @@ main{padding:6px 12px 12px}
 .g3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
 .tm{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-weight:700;font-size:14px;line-height:1.15;min-width:0;overflow-wrap:anywhere}
 .tm.w{color:var(--blue)}
-.bd{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 16px "Barlow Condensed",sans-serif;font-style:normal;flex:none}
+.bd{width:54px;height:54px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid var(--line);flex:none;display:block}
 .tm.w .bd{box-shadow:0 0 0 3px var(--sky)}
 .ctr{display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:8px;padding:4px 14px;font:800 36px/1.1 "Barlow Condensed",sans-serif}
 .ctr i{color:var(--sky);font-style:normal;font-size:26px}
@@ -54,7 +54,7 @@ tr:last-child td{border-bottom:0}
 td.t{text-align:left;padding-left:10px;min-width:150px}
 .tc{display:flex;align-items:center;gap:8px;font-weight:700}
 .tc em{width:16px;font-style:normal;color:var(--mut);font-weight:600}
-.tc .bd{width:28px;height:28px;font-size:11px}
+.tc .bd{width:32px;height:32px;border-radius:8px}
 tr.q td:first-child{box-shadow:inset 4px 0 var(--mid)}
 td.pts{font-weight:800;color:var(--blue);background:var(--ice)}
 .lg{font-size:13px;color:var(--mut);margin:10px 2px;display:flex;gap:8px;align-items:center}
@@ -113,9 +113,8 @@ function ko(){const st=table().map(x=>x.n),ok=M.every(m=>sc(m[0]));
  const w1=ok?win(11,a,b):null,w2=ok?win(12,c,d):null;
  return [[11,"11:00","Semi-Final 1",a,b],[12,"11:20","Semi-Final 2",c,d],[13,"11:40","Grand Final",w1,w2]]}
 
-const AV=["#0a1f52","#1749b3","#2f6fdb","#4a90e2","#143a8a","#2a5cc4","#3b7fe0","#0f3a8f","#5a9be8","#1f55b8"];
-const ini=n=>{const w=n.replace(/ FC$/,"").split(" ");return(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()};
-const bd=n=>`<i class="bd" style="background:${AV[TEAMS.indexOf(n)]}">${ini(n)}</i>`;
+const SLUG={"Coastal FC":"coastal","Al Quwwah FC":"quwwah","Sabr FC":"sabr","Fateh FC":"fateh","Al Ahly FC":"ahly","Andalucia FC":"andalucia","Cordoba FC":"cordoba","Al Ittihad FC":"ittihad","Fenerbahce FC":"fenerbahce","Al Fajr FC":"fajr"};
+const bd=n=>`<img class="bd" src="logos/${SLUG[n]}.webp" alt="${n} logo" loading="lazy">`;
 function card(id,time,stage,a,b,isKO){
  const s=sc(id),w=isKO&&s?win(id,a,b):null;
  let h=`<div class="m"><div class="mh"><span>${id<=10?'Match '+id:stage} &bull; ${time} AM</span>${s?'<b class="ft">Full time</b>':'<b class="up">Upcoming</b>'}</div>`;
